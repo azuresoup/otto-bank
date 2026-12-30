@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Отто Банк</title><link rel="stylesheet" href="style.css"></head><body>
+<canvas id="c"></canvas>
+<div id="toast" role="status"></div>
+<footer id="bar">
+  <section id="inv" aria-label="Инвентарь"></section>
+  <section id="tasks" aria-label="Задания"></section>
+  <section id="info"><b id="time">0:00</b><span id="sched"></span><span class="keys">M: звук</span></section>
+</footer>
+
+<main id="menu" class="screen">
+  <h1>ОФИС ОТТО БАНК</h1>
+  <div class="cols">
+    <div id="gnomePrev"></div>
+    <div id="opts"></div>
+    <div class="how">
+      <p><kbd>A</kbd><kbd>D</kbd> ходить</p><p><kbd>Пробел</kbd> прыгать, на мебель тоже</p>
+      <p><kbd>E</kbd> действие</p><p><kbd>S</kbd> спрятаться или спрыгнуть</p>
+      <p>Сделай 6 пакостей и не попадись менеджерке. Не понимаешь, что делать: нажми на задание внизу.</p>
+    </div>
+  </div>
+  <button id="start" class="big">Идти на работу</button>
+</main>
+
+<div id="modal" class="screen" hidden></div>
+<div id="end" class="screen" hidden></div>
+<div id="mobile" class="screen" hidden><h1>открой с компа блять</h1></div>
+<script src="art.js"></script><script src="world.js"></script><script src="game.js"></script>
+</body></html>
