@@ -133,7 +133,7 @@ function complete(id) {
   if (W.done[id]) return; W.done[id] = true; sfx.done(); toast('Пакость засчитана: ' + TASKS.find(t => t.id === id).n);
   if (hintFor === id) hintFor = null;
   const n = Object.keys(W.done).length;
-  if (n === 1) { W.fairy = true; setTimeout(() => playing && toast('В подъезд прилетела фея. Кажется, она чего-то хочет.'), 3200); }
+  if (n === 1) { W.fairy = true; setTimeout(() => playing && toast('В подъезд прилетела Лиззи. Кажется, она чего-то хочет.'), 3200); }
   hud();
 }
 const EVENTS = {
@@ -215,7 +215,7 @@ async function finale() {
   const t = Math.round(G.time); let best = +localStorage.ottoBest || 0, rec = !best || t < best; if (rec) localStorage.ottoBest = best = t;
   await wait(1.2);
   $('#end').innerHTML = `<div class="card">Удачного нового года, Риточбка! Желаю тебе в новом году покрепче нервы, попроще поиск работы, и побольше зп! Разъеби отто банк!!!!!!!!!
-    <small>Время: ${fmt(t)}. ${rec ? 'Это рекорд!' : 'Рекорд: ' + fmt(best) + '.'} Поймали раз: ${M.catches}.${G.wings ? '' : ' Фея осталась без сырка.'}</small></div><button class="big" id="again">Ещё раз</button>`;
+    <small>Время: ${fmt(t)}. ${rec ? 'Это рекорд!' : 'Рекорд: ' + fmt(best) + '.'} Поймали раз: ${M.catches}.${G.wings ? '' : ' Лиззи осталась без сырка.'}</small></div><button class="big" id="again">Ещё раз</button>`;
   $('#end').hidden = false; $('#again').onclick = () => { $('#end').hidden = true; M.out = false; W.night = false; playing = false; $('#menu').hidden = false; reset(); };
   fireworks = true;
 }
@@ -241,7 +241,7 @@ const SPOTS = [
   { x: 1020, f: 1, r: 48, l: () => !W.coffeeDone && !has('coffee') && !W.monster && 'купить кофе', a: () => { if (!has('coin')) return nope('Нужна монетка. Гномам в долг не наливают.'); take('coin'); sfx.click(); give('coffee'); } },
   { x: 1200, f: 1, r: 55, l: () => !W.monster && 'фикус', a: () => { if (!has('coffee')) return nope('Вялый какой-то. Взбодрить бы его.'); take('coffee'); W.monster = true; sfx.roar(); shake = 8; burst(1200, F1 - 180, 30, ['#5cb85a', '#3b8a3f'], 380); say(G, 'Ого. Хороший мальчик.'); lure('ficus'); } },
   { x: 1705, f: 2, y: 70, l: () => !W.done.dark && 'щёлкнуть выключателем', far: 'Не достаю. Надо встать на коробку.', a: () => { if (M.state === 'act' && STOPS[M.stop].r === 'meet') runEvent('dark'); else { sfx.click(); nope('В переговорке пусто. Надо ждать созвона.'); } } },
-  { x: 440, f: 1, r: 70, l: () => W.fairy && !W.fairyDone && 'поговорить с феей', a: async () => { if (!has('syrok')) return nope('Она хочет Б.Ю. Александрова. Он в холодильнике.'); take('syrok'); W.fairyDone = true; G.wings = true; preload(); sfx.angel(); burst(G.x, F1 - 100, 40, ['#ffd34d', '#ff9ecb', '#c9f0ff'], 360, 200); toast('Получены крылья! Летать нельзя. Зато красиво.'); } },
+  { x: 440, f: 1, r: 70, l: () => W.fairy && !W.fairyDone && 'поговорить с Лиззи', a: async () => { if (!has('syrok')) return nope('Она хочет Б.Ю. Александрова. Он в холодильнике.'); take('syrok'); W.fairyDone = true; G.wings = true; preload(); sfx.angel(); burst(G.x, F1 - 100, 40, ['#ffd34d', '#ff9ecb', '#c9f0ff'], 360, 200); toast('Получены крылья! Летать нельзя. Зато красиво.'); } },
 ];
 const near = () => { let b = null, bd = 1e9; for (const s of SPOTS) { if (s.f !== G.f) continue; const d = Math.abs(s.x - G.x); if (d < (s.r ?? 58) && d < bd && s.l()) { b = s; bd = d; } } return b; };
 const nearHide = () => G.y < 5 ? HIDES.filter(h => h.f === G.f && Math.abs(h.x - G.x) < 52).sort((a, b) => Math.abs(a.x - G.x) - Math.abs(b.x - G.x))[0] : null;
@@ -397,7 +397,7 @@ function render() {
   draw(obj('coats'), 1545, F2, { k: .92 }); draw(obj('switch', !W.dark), 1718, F2 - 190); draw(obj('curtain'), 1800, F2); draw(obj('safe', W.safe), 2392, F2); draw(obj('armchair'), 2500, F2);
   if (W.hole) draw(obj('hole'), 2880, F2 - 60);
   for (const h of holes) { ctx.fillStyle = INK; ctx.beginPath(); ctx.arc(h.x, h.y, 6, 0, 7); ctx.fill(); ctx.strokeStyle = '#2b1d2e77'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(h.x, h.y, 11, 0, 7); ctx.stroke(); }
-  if (W.fairy && !W.fairyDone) { const y = F1 - 50 + Math.sin(clock * 2.4) * 12; draw(obj('fairy'), 440, y, { flip: G.x < 440 }); ctx.fillStyle = '#fffdf6'; ctx.strokeStyle = INK; ctx.lineWidth = 4; ctx.beginPath(); ctx.roundRect(340, y - 222, 200, 78, 18); ctx.fill(); ctx.stroke(); draw(sprite('syr', syrok, [-60, -24, 120, 48], 3), 440, y - 183, { k: 1.55 }); }
+  if (W.fairy && !W.fairyDone) { const y = F1 - 50 + Math.sin(clock * 2.4) * 12; draw(obj('fairy'), 440, y, { flip: G.x < 440 }); ctx.fillStyle = '#fffdf6'; ctx.strokeStyle = INK; ctx.lineWidth = 4; ctx.beginPath(); ctx.roundRect(340, y - 250, 200, 78, 18); ctx.fill(); ctx.stroke(); draw(sprite('syr', syrok, [-60, -24, 120, 48], 3), 440, y - 211, { k: 1.55 }); }
   // менеджерка
   if (M.vis && !M.stair) {
     const st = M.walk && M.state !== 'act' ? STEPS[(M.walk | 0) % 8] : 0, y = floorY(M.f) - M.y;

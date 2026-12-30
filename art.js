@@ -11,7 +11,7 @@ function gnome(o = {}) {
   const s = c.step, up = c.air ? 9 : 0;
   const leg = (x, dx, dy) => `<path d="M${x}-32L${x + dx}-${12 + dy}" stroke="${INK}" stroke-width="19" stroke-linecap="round"/><path d="M${x}-32L${x + dx}-${12 + dy}" stroke="${c.pants}" stroke-width="13" stroke-linecap="round"/>
     <path transform="translate(${x + dx} ${-dy})" d="M-10 0C-13-15 8-17 12-7L13 0Z" fill="#7a4a2b" ${S}/>`;
-  const wing = c.wings ? [-1, 1].map(k => `<g transform="scale(${k} 1)"><path d="M10-62C30-120 84-128 82-94C80-72 40-62 14-56Z" fill="#c9f0ff" opacity=".9" ${S} stroke-width="2.5"/><path d="M12-54C40-60 70-44 58-26C46-14 22-36 12-50Z" fill="#ffd6f0" opacity=".9" ${S} stroke-width="2.5"/></g>`).join('') : '';
+  const wing = c.wings ? [-1, 1].map(k => `<g transform="scale(${k} 1)"><path d="M10-62C30-120 84-128 82-94C80-72 40-62 14-56Z" fill="#f59ad6" opacity=".9" ${S} stroke-width="2.5"/><path d="M12-54C40-60 70-44 58-26C46-14 22-36 12-50Z" fill="#f7b3e0" opacity=".9" ${S} stroke-width="2.5"/></g>`).join('') : '';
   const deco = {
     none: '',
     flower: `<g transform="translate(17 -117)">${[0, 72, 144, 216, 288].map(a =>
