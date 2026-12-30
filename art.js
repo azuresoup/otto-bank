@@ -6,12 +6,18 @@ const S = `stroke="${INK}" stroke-width="3" stroke-linejoin="round" stroke-linec
 const at = (x, y, svg, flip = false, k = 1) =>
   `<g transform="translate(${x} ${y}) scale(${flip ? -k : k} ${k})">${svg}</g>`;
 
+// Крылья Лиззи. Те же самые она отдаёт гному.
+const fairyWings = () => [-1, 1].map(k => `<g transform="scale(${k} 1)">
+  <path d="M6-96C30-150 84-178 112-164C106-150 112-140 104-128C106-114 92-108 84-100C64-88 30-84 8-86Z" fill="#f59ad6" ${S} stroke-width="2.5"/>
+  <path d="M8-86C44-88 78-80 86-62C78-56 80-44 68-40C58-28 44-36 36-46C24-56 14-68 8-78Z" fill="#f7b3e0" ${S} stroke-width="2.5"/>
+  <path d="M12-94C44-126 76-148 104-158M40-119C62-124 84-122 100-130M28-108C48-104 66-102 82-102M62-136C66-146 72-154 78-160M14-82C40-76 60-68 78-60M38-74C48-62 56-52 62-42M26-78C32-66 36-58 40-50" fill="none" stroke="#8a3fb0" stroke-width="2" stroke-linecap="round"/></g>`).join('');
+
 function gnome(o = {}) {
   const c = { hat: '#d8322f', coat: '#2f7d6b', pants: '#4b3a63', hair: 'flora', deco: 'none', mood: 'happy', hold: '', step: 0, air: false, wings: false, ...o };
   const s = c.step, up = c.air ? 9 : 0;
   const leg = (x, dx, dy) => `<path d="M${x}-32L${x + dx}-${12 + dy}" stroke="${INK}" stroke-width="19" stroke-linecap="round"/><path d="M${x}-32L${x + dx}-${12 + dy}" stroke="${c.pants}" stroke-width="13" stroke-linecap="round"/>
     <path transform="translate(${x + dx} ${-dy})" d="M-10 0C-13-15 8-17 12-7L13 0Z" fill="#7a4a2b" ${S}/>`;
-  const wing = c.wings ? [-1, 1].map(k => `<g transform="scale(${k} 1)"><path d="M10-62C30-120 84-128 82-94C80-72 40-62 14-56Z" fill="#f59ad6" opacity=".9" ${S} stroke-width="2.5"/><path d="M12-54C40-60 70-44 58-26C46-14 22-36 12-50Z" fill="#f7b3e0" opacity=".9" ${S} stroke-width="2.5"/></g>`).join('') : '';
+  const wing = c.wings ? `<g transform="translate(0 18) scale(.85)">${fairyWings()}</g>` : '';
   const deco = {
     none: '',
     flower: `<g transform="translate(17 -117)">${[0, 72, 144, 216, 288].map(a =>

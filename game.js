@@ -257,7 +257,7 @@ function modal(html) { paused = true; keys = {}; const m = $('#modal'); m.innerH
 function closeModal() { paused = false; $('#modal').hidden = true; cv.focus(); }
 function openPhone() {
   W.knowCode = true; hud();
-  modal(`<div class="phone"><h2>Менеджерка (не брать трубку)</h2><p>Ты где?</p><p>Почему ты в туалете уже 4 минуты</p><p>Код от сейфа <b>3112</b>. НИКОМУ НЕ ГОВОРИ</p><p>Особенно гномам</p><p>Ты прочитал и не ответил. Это штраф</p><small>Прочитано 247 дней назад</small></div><button class="big" id="cl">Закрыть</button>`); $('#cl').onclick = closeModal; $('#cl').focus();
+  modal(`<div class="phone"><h2>Менеджерка (не брать трубку)</h2><p>Ты где?</p><p>Почему ты в туалете уже 4 минуты</p><p>Код от сейфа <b>6767</b>. НИКОМУ НЕ ГОВОРИ</p><p>Особенно гномам</p><p>Ты прочитал и не ответил. Это штраф</p><small>Прочитано 247 дней назад</small></div><button class="big" id="cl">Закрыть</button>`); $('#cl').onclick = closeModal; $('#cl').focus();
 }
 let code = '';
 function openSafe() {
@@ -266,7 +266,7 @@ function openSafe() {
 }
 function safeKey(k) {
   const out = $('.safe output'); if (!out) return; if (k === '×') return closeModal(); if (k === 'С') code = ''; else if (code.length < 4) code += k; sfx.click(); out.textContent = code;
-  if (code.length === 4) { if (code === '3112') { closeModal(); W.safe = true; give('docs'); } else { sfx.no(); out.textContent = 'НЕТ'; code = ''; } }
+  if (code.length === 4) { if (code === '6767') { closeModal(); W.safe = true; give('docs'); } else { sfx.no(); out.textContent = 'НЕТ'; code = ''; } }
 }
 let toastT; function toast(s) { const t = $('#toast'); t.textContent = s; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 4200); }
 const fmt = t => `${t / 60 | 0}:${String(t % 60 | 0).padStart(2, '0')}`;
